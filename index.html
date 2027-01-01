@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Screenshot Tool - HACHIHI</title>
+  <style>
+    :root {
+      --primary: #0066cc;
+      --primary-hover: #0052a3;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --badge-bg: #1e3a8a;
+      --badge-text: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(14px, 3vw, 24px) clamp(12px, 3vw, 20px) 36px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(20px, 4vw, 28px) clamp(16px, 4vw, 24px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      word-wrap: break-word;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.15rem, 3vw, 1.3rem);
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 16px 0 6px;
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      font-size: clamp(0.92rem, 2.2vw, 1rem);
+    }
+
+    .download-box {
+      margin: 22px 0 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      min-height: 46px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      font-size: 0.9rem;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 12px;
+      font-size: clamp(0.92rem, 2.2vw, 0.98rem);
+    }
+
+    code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+
+    .feedback-form {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .feedback-form input:focus,
+    .feedback-form textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .feedback-status {
+      font-size: 0.9rem;
+      color: #22c55e;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Tối ưu cho điện thoại */
+    @media (max-width: 600px) {
+      header {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+      }
+
+      .download-box .btn-primary,
+      .feedback-form .btn-primary {
+        width: 100%;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 0.88rem;
+      }
+    }
+
+    /* Màn hình rất nhỏ (< 360px) */
+    @media (max-width: 360px) {
+      header {
+        flex-wrap: wrap;
+      }
+
+      .theme-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span>📸</span>
+        <span>HACHIHI Screenshot</span>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button">☀️ Chế độ Sáng</button>
+    </header>
+
+    <nav class="tabs" aria-label="Điều hướng chính">
+      <button class="tab-btn active" data-tab="download" type="button">Tải về</button>
+      <button class="tab-btn" data-tab="guide" type="button">Hướng dẫn & Giới thiệu</button>
+      <button class="tab-btn" data-tab="terms" type="button">Điều khoản sử dụng</button>
+    </nav>
+
+    <main class="card">
+      <!-- Tab 1: Tải về -->
+      <section id="download" class="tab-content active">
+        <span class="badge">Latest Release • Windows</span>
+        <h1>Screenshot Tool</h1>
+        <p>Tiện ích chụp màn hình gọn nhẹ, chạy trực tiếp không cần cài đặt. Link tải bên dưới luôn tự động cập nhật tới phiên bản mới nhất trên GitHub Releases.</p>
+
+        <div class="download-box">
+          <a
+            class="btn-primary"
+            href="https://github.com/haihoanggmail/screenshot/releases/latest/download/Screenshot.exe"
+          >
+            ⬇️ Tải xuống Screenshot.exe
+          </a>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span>Tên tệp</span>
+            <strong>Screenshot.exe</strong>
+          </div>
+          <div class="meta-item">
+            <span>Dung lượng tham khảo</span>
+            <strong>~140 KB (bản v1)</strong>
+          </div>
+          <div class="meta-item">
+            <span>Hệ điều hành</span>
+            <strong>Windows (Portable)</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Hướng dẫn & Giới thiệu -->
+      <section id="guide" class="tab-content">
+        <h2>Hướng dẫn & Giới thiệu</h2>
+        <p><strong>Screenshot Tool</strong> được phát triển nhằm phục vụ nhu cầu chụp màn hình nhanh, nhẹ, không chiếm tài nguyên hệ thống.</p>
+
+        <h3>Cách sử dụng nhanh</h3>
+        <ol>
+          <li>Nhấn nút <strong>Tải xuống Screenshot.exe</strong> ở tab Tải về.</li>
+          <li>Mở trực tiếp file <code>Screenshot.exe</code> để sử dụng ngay (không cần cài đặt).</li>
+          <li>Nếu Windows SmartScreen hiện cảnh báo, chọn <strong>More info</strong> → <strong>Run anyway</strong>.</li>
+        </ol>
+
+        <h3>Thông tin hỗ trợ</h3>
+        <ul>
+          <li>Đơn vị hỗ trợ: <strong>phòng kỹ thuật hachihi.vn</strong></li>
+          <li>Hotline: <strong>0933 842 126</strong></li>
+          <li>Support by: <strong>Hải Hoàng (09-1800-1944)</strong></li>
+        </ul>
+
+        <form class="feedback-form" id="feedbackForm">
+          <h3>Gửi phản hồi / Báo lỗi</h3>
+          <input type="text" id="fbName" placeholder="Tên hoặc email của bạn (tùy chọn)" />
+          <textarea id="fbMessage" rows="3" placeholder="Nhập nội dung góp ý hoặc báo lỗi..." required></textarea>
+          <div>
+            <button class="btn-primary" type="submit">Gửi phản hồi</button>
+          </div>
+          <div id="fbStatus" class="feedback-status">Đã ghi nhận phản hồi của bạn!</div>
+        </form>
+      </section>
+
+      <!-- Tab 3: Điều khoản sử dụng -->
+      <section id="terms" class="tab-content">
+        <h2>Điều khoản sử dụng</h2>
+        <ul>
+          <li><strong>Quyền sử dụng:</strong> Ứng dụng được cung cấp miễn phí để phục vụ mục đích cá nhân và công việc nội bộ.</li>
+          <li><strong>Bảo mật & Dữ liệu:</strong> Tệp cài đặt được tải trực tiếp từ GitHub Releases chính thức của tác giả. Không thu thập hay gửi dữ liệu người dùng về máy chủ bên thứ ba.</li>
+          <li><strong>Miễn trừ trách nhiệm:</strong> Phần mềm được cung cấp theo nguyên trạng ("as-is"). Tác giả không chịu trách nhiệm đối với các sự cố phát sinh do sử dụng sai mục đích hoặc tải tệp từ nguồn không chính thức.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    © 2027 HACHIHI • Hỗ trợ kỹ thuật: 0933 842 126
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme") || "dark";
+
+    function applyTheme(theme) {
+      html.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️ Chế độ Sáng" : "🌙 Chế độ Tối";
+      localStorage.setItem("theme", theme);
+    }
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        tabContents.forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      });
+    });
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const fbStatus = document.getElementById("fbStatus");
+
+    feedbackForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fbStatus.style.display = "block";
+      feedbackForm.reset();
+      setTimeout(() => {
+        fbStatus.style.display = "none";
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
